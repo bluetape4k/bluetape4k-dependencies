@@ -270,7 +270,9 @@ class PostPublishNextDevelopmentLineTest(unittest.TestCase):
         )
         self.assertEqual(
             policy.get("snapshot-catalog-ref-overrides", {}),
-            {},
+            {
+                "bluetape4k-exposed": "d9ad1af37d20545fa97af1c0d01ec05542a92e77",
+            },
         )
         self.assertEqual(
             {item["repository"] for item in policy["official-release-repositories"]},
@@ -393,6 +395,7 @@ class PostPublishNextDevelopmentLineTest(unittest.TestCase):
             central = root / "central"
             workspace = root / "workspace"
             history = create_catalog_history(central)
+            document["consumer-policy"]["snapshot-catalog-ref-overrides"] = {}
             document["consumer-policy"]["snapshot-catalog-ref"] = history["minimum"]
             write_development_workspace(central, workspace, module, document)
 
@@ -454,6 +457,7 @@ class PostPublishNextDevelopmentLineTest(unittest.TestCase):
             central = root / "central"
             workspace = root / "workspace"
             history = create_catalog_history(central)
+            document["consumer-policy"]["snapshot-catalog-ref-overrides"] = {}
             document["consumer-policy"]["snapshot-catalog-ref"] = history["minimum"]
             write_development_workspace(central, workspace, module, document)
 
@@ -488,6 +492,7 @@ class PostPublishNextDevelopmentLineTest(unittest.TestCase):
             central = root / "central"
             workspace = root / "workspace"
             history = create_catalog_history(central)
+            document["consumer-policy"]["snapshot-catalog-ref-overrides"] = {}
             document["consumer-policy"]["snapshot-catalog-ref"] = history["minimum"]
             write_development_workspace(central, workspace, module, document)
 
