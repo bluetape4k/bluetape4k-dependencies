@@ -69,7 +69,9 @@
   ],
   "consumer-policy": {
     "snapshot-catalog-ref": "c44ec6c47aa3a8dc3e862dbd7d041eb9d78355f3",
-    "snapshot-catalog-ref-overrides": {},
+    "snapshot-catalog-ref-overrides": {
+      "bluetape4k-exposed": "d9ad1af37d20545fa97af1c0d01ec05542a92e77"
+    },
     "snapshot-catalog-repositories": [
       "bluetape4k-projects",
       "bluetape4k-aws",
