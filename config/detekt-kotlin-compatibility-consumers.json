@@ -43,6 +43,11 @@
       "probe_project": ":javers-core"
     },
     {
+      "repository": "bluetape4k-image",
+      "catalog": "central",
+      "probe_project": ":bluetape4k-images"
+    },
+    {
       "repository": "bluetape4k-workshop",
       "catalog": "local",
       "probe_project": null
@@ -59,10 +64,6 @@
     }
   ],
   "root_only": [
-    {
-      "repository": "bluetape4k-image",
-      "catalog": "central"
-    },
     {
       "repository": "bluetape4k-experimental",
       "catalog": "central"

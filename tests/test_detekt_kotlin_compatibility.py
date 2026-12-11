@@ -43,11 +43,19 @@ class DetektKotlinCompatibilityTest(unittest.TestCase):
 
         self.assertEqual(document["plugin"]["supported_kotlin_compiler"], "2.4.10")
         self.assertEqual(len(consumers), 13)
-        self.assertEqual(sum(not consumer.root_only for consumer in consumers), 10)
-        self.assertEqual(sum(consumer.root_only for consumer in consumers), 3)
+        self.assertEqual(sum(not consumer.root_only for consumer in consumers), 11)
+        self.assertEqual(sum(consumer.root_only for consumer in consumers), 2)
         self.assertEqual(
             {consumer.repository for consumer in consumers if consumer.root_only},
-            {"bluetape4k-image", "bluetape4k-experimental", "exposed-r2dbc-workshop"},
+            {"bluetape4k-experimental", "exposed-r2dbc-workshop"},
+        )
+        self.assertEqual(
+            {
+                (consumer.repository, consumer.catalog, consumer.probe_project)
+                for consumer in consumers
+                if consumer.repository == "bluetape4k-image"
+            },
+            {("bluetape4k-image", "central", ":bluetape4k-images")},
         )
 
     def test_static_guard_requires_resolver_for_active_consumer(self) -> None:

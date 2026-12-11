@@ -65,13 +65,19 @@ resolver를 적용하지 않은 상태를 검사해 `getSupportedKotlinVersion()
 missing`이라는 오탐을 낸다. 이 경계는 CI governance test에서 두 workspace 경로를
 동시에 고정한다.
 
-현재 checkout에서는 `consumer_count=13`, `failed_repositories=[]`로
-끝났다. 중앙 catalog를 주입한 AWS, Text, Leader, Projects, Exposed, Graph,
-Javers의 7개 probe가 모두 `dev.detekt:detekt-cli:2.0.0-alpha.6`와
+이 기록을 작성한 당시 checkout에서는 `consumer_count=13`,
+`failed_repositories=[]`로 끝났다. 중앙 catalog를 주입한 AWS, Text, Leader,
+Projects, Exposed, Graph, Javers의 7개 probe가 모두
+`dev.detekt:detekt-cli:2.0.0-alpha.6`와
 `org.jetbrains.kotlin:kotlin-compiler:2.4.10`을 해석했다. Workshop, Clinic,
 Exposed Workshop의 local-catalog probe도 같은 compiler line을 확인했다.
 Image, Experimental, Exposed R2DBC Workshop의 3개 root-only probe는 모두
 `Task :detekt NO-SOURCE`와 `BUILD SUCCESSFUL`을 반환했다.
+
+2026-12-11 inventory 보정에서는 `bluetape4k-image`를 `active`로 옮기고
+`:bluetape4k-images`를 중앙 catalog probe로 지정했다. 현재 inventory는
+13개 소비자 중 11개 `active`, 2개 `root_only`이며, 전체 Gradle canary에서
+13개 소비자가 통과했다.
 
 검증기는 dependency report에 요청 좌표가 포함됐는지만 검사하지 않는다.
 Gradle이 출력하는 `requested -> selected` 형식과 `{strictly ...} -> ...`
